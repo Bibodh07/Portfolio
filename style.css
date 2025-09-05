@@ -11,15 +11,11 @@
 
 
 
-
-
-
 body{
     background-color: var(--bg-color);
     display: flex;
-    flex-direction: column;
     flex-wrap: wrap;
-    align-content: center;
+    flex-direction: column;
     justify-content: center;
     min-height: 100vh;
     min-width: auto;
@@ -48,25 +44,34 @@ body{
     text-align: center;
     font-family: 'Arial', sans-serif;
     font-weight: bold;
-    min-height: 30vh ;
-    min-width: 30vh;
-    opacity: 0;              
+    min-height: 10vh ;
+    min-width: 10vh;
+    opacity: 0;            
     transform: scale(0.8);   
     transition: all 0.8s ease-in-out; 
-    
-}
-
-
-
-.introtext:hover{
-   background: linear-gradient(135deg, #ff9a9e, #ffffff, #89cff0);
+    background: linear-gradient(135deg, #ff9a9e, #ffffff, #89cff0);
+  background-size: 200% 200%; 
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-    transform: scale(1.1);
-    transition: all 1.6s ease-in-out;
-    cursor: pointer;
+
+  animation: gradient-glow 6s ease-in-out infinite;
+    
 }
+
+@keyframes gradient-glow {
+
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 
 .heading{
     opacity: 0;
@@ -74,20 +79,26 @@ body{
 }
 
 .main{
-    align-self: center;
-    margin-top: 0;
     display: flex;
     flex-direction: column;
-    width: 100vh;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    margin-top: 0;
     text-align: center;
     color: var(--text-color);
     font-size: 4vh;
     font-family: 'Arial', sans-serif ;
     opacity: 0;
     transition: ease-in-out 4s;
+
 }
+
+.description{
+    padding: 2rem;
+}
+
+
+
 
 .box{
     background-color: black;
@@ -99,7 +110,6 @@ body{
     border-radius: 15px;                
     border: 5px solid white; 
     box-shadow: 0 6px 20px rgba(0,0,0,0.3); 
-
     font-size:2rem ;
     text-decoration: None;
     
@@ -142,6 +152,14 @@ body{
     z-index: -1000;
 }
 
+.section{
+   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
 
 
 .box:hover{
@@ -157,7 +175,7 @@ body{
 }
 
 .gridContainer{
-
+    display: flex;
     align-self: center;
     display: grid;
     grid-template-columns: 250px 250px 250px 250px;
@@ -184,23 +202,62 @@ body{
     margin: 10px 0;
     
 }
-
-.resume{
-    width: 80vw;
+.end{
+    color: var(--text-color);
+    font-size: 4vh;
+    margin: 10px;
     display: flex;
-    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    
 }
-
 .download-btn{
     background-color: var(--accent-color);
     color: var(--bg-color);
-    padding: 10px 20px;
+    padding: 5px 5px;
     border: none;
     border-radius: 5px;
-    font-size: 4vh;
+    font-size: 3vh;
     font-weight: bold;
     text-decoration: none;
     transition: background-color 0.3s ease;
+    margin: 2rem;
+    display: flex;
+      background: linear-gradient(-45deg, #0f172a, #1e3a8a, #0f172a, #1e40af);
+    background-size: 400% 400%;
+
+
+.background{
+    height: 100px;
+    width: 100px;
+    border: white solid 2px;
+    
 }
+
+
+
+@media (max-width: 1024px) {
+
+    .main{
+        width: 80vh;
+        font-size: 3vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 4rem;
+    }
+    .gridContainer {
+        grid-template-columns: 200px 200px;
+        grid-template-rows: 200px 200px 200px 200px;
+        grid-template-areas: 
+            "box1 box2"
+            "box1 box3"
+            "box4 box4";
+    }
+
+    .description{
+        font-size: 3vh;
+    }
+}
+
