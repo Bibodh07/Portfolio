@@ -1,0 +1,206 @@
+:root {
+  --bg-color: #0f172a;        /* Deep navy background */
+  --card-color: #1e293b;      /* Slightly lighter navy for sections */
+  --text-color: #e2e8f0;      /* Soft white/gray text */
+  --accent-color: #38bdf8;    /* Bright cyan accent */
+  --accent-hover: #0ea5e9;    /* Darker cyan for hover */
+  --muted-text: #94a3b8;      /* Muted gray for secondary text */
+    --border-color: #334155;    /* Dark gray border */
+}
+
+
+
+
+
+
+
+body{
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.header{
+    align-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.introtext{
+
+    display: flex;
+    flex-shrink: 2;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    font-size: 20vh;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    min-height: 30vh ;
+    min-width: 30vh;
+    opacity: 0;              
+    transform: scale(0.8);   
+    transition: all 0.8s ease-in-out; 
+    
+}
+
+
+
+.introtext:hover{
+   background: linear-gradient(135deg, #ff9a9e, #ffffff, #89cff0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+    transform: scale(1.1);
+    transition: all 1.6s ease-in-out;
+    cursor: pointer;
+}
+
+.heading{
+    opacity: 0;
+    transition: all 4s ease-in-out;
+}
+
+.main{
+    align-self: center;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-color);
+    font-size: 4vh;
+    font-family: 'Arial', sans-serif ;
+    opacity: 0;
+    transition: ease-in-out 4s;
+}
+
+.box{
+    background-color: black;
+    /* opacity: 0.6; */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;      
+    border-radius: 15px;                
+    border: 5px solid white; 
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3); 
+
+    font-size:2rem ;
+    text-decoration: None;
+    
+}
+
+.b1{
+    background-image: url(images/Fintrack.jpg);
+    
+}
+.b2{
+    background-image: url(images/vidplayer.jpg);
+
+}
+
+.b3{
+    background-image: url(images/adware.jpg);
+   
+}
+
+.b4{
+    background-image: url(images/more.jpg);
+}
+
+.imga{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+   
+}
+
+.imgm{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pic{
+    z-index: -1000;
+}
+
+
+
+.box:hover{
+    transform: scale(1.05);
+    box-shadow: 
+        0 10px 20px rgba(0,0,0,0.2),  
+        0 6px 6px rgba(0,0,0,0.15);    
+    transform: translateY(-10px);       
+    transition: all 1.3s ease-in-out;
+    cursor: pointer;
+    opacity: 0.9;
+    
+}
+
+.gridContainer{
+
+    align-self: center;
+    display: grid;
+    grid-template-columns: 250px 250px 250px 250px;
+    grid-template-rows: 250px 250px 250px;
+    padding: 10px;
+    gap: 20px;
+    grid-template-areas: 
+        "box1 box2 box2 box4"
+        "box1 box3 box3 box4";
+   
+}
+
+.link{
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.cardHeader{
+    color: white;
+    font-size: 6vh;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+    
+}
+
+.resume{
+    width: 80vw;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+}
+
+.download-btn{
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 4vh;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
